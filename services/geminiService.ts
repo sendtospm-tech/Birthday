@@ -1,10 +1,11 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
-
 export const generateBirthdayMessage = async (name: string, interests: string, tone: string = 'warm') => {
   try {
+    // Initialize inside the function as per best practices for dynamic environments
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    
     const prompt = `Write a short, creative, and personalized birthday email message for ${name}. 
     They are interested in: ${interests}. 
     The tone should be ${tone}. 
